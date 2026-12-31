@@ -1,0 +1,10 @@
+ItemPhysic (Rust) is a port of ItemPhysic to Horizon.
+
+Original authors: CreativeMD and ItemPhysic contributors
+Original project: https://github.com/CreativeMD/ItemPhysic
+Original licence: LGPL-3.0-or-later, reproduced in LICENSE.itemphysic
+
+Taken from the original: behaviour, configuration concepts, icon and language file. The Rust
+implementation in src/ was written for Horizon without copying the original Java code.
+
+The original authors did not make this port and do not support it.

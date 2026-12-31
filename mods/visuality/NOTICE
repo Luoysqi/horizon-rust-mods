@@ -1,0 +1,11 @@
+Visuality (Rust) is a port of Visuality to Horizon.
+
+Original author: PinkGoosik
+Original project: https://github.com/PinkGoosik/visuality
+Original licence: MIT, reproduced in LICENSE.visuality
+
+Taken from the original: the particle textures, particle sprite-set JSON files, icon and
+translation files under assets/visuality/. The Rust implementation in src/ was written for
+Horizon without copying the original Java code.
+
+The original authors did not make this port and do not support it.

@@ -1,0 +1,8 @@
+{
+  "key.pickup.item": "Pickup Item",
+  "item.tooltip.pickup.keybind": "Press '%s' to pick",
+  "item.throw": "Power: %s",
+  "itemphysic.config.floating": "Floating Items",
+  "itemphysic.config.burnable": "Only Burnable Items Burn",
+  "itemphysic.config.animation": "Still Ground Pose"
+}

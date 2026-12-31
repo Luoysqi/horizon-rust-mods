@@ -1,0 +1,9 @@
+id = "visuality"
+name = "Visuality (Rust)"
+version = "0.1.0"
+description = "Little visual improvements: crystal sparkles, charged creeper particles, soul sand souls, water circles, slime blobs and entity hit particles."
+authors = ["Rust port contributors"]
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+ported_from = { id = "visuality", version = "26.4", license = "MIT", url = "https://github.com/PinkGoosik/visuality" }

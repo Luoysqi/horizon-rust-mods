@@ -1,0 +1,21 @@
+{
+  "key.category.modernui": "ModernUI",
+  "modernui.key.zoom": "Zoom (Hold)",
+
+  "modernui.setting.blur_screens": "Frosted Screen Backgrounds",
+  "modernui.setting.blur_screens.tooltip": "Replace the dark in-game screen gradient with menu blur and a soft tint when blur is available.",
+  "modernui.setting.screen_tint_opacity": "Screen Tint Opacity",
+  "modernui.setting.screen_tint_opacity.tooltip": "Opacity of the tint drawn over blurred screens.",
+  "modernui.setting.category.window": "Window",
+  "modernui.setting.inactive_fps": "Inactive Window FPS Limit",
+  "modernui.setting.inactive_fps.tooltip": "Framerate cap while the game window is not focused.",
+  "modernui.setting.minimized_skip_rendering": "Skip Rendering While Minimized",
+  "modernui.setting.minimized_skip_rendering.tooltip": "Stop drawing and presenting frames while minimized while game ticks continue.",
+  "modernui.setting.category.zoom": "Zoom",
+  "modernui.setting.zoom_enabled": "Enable Zoom",
+  "modernui.setting.zoom_enabled.tooltip": "Hold the zoom key to zoom the view.",
+  "modernui.setting.zoom_factor": "Zoom Factor",
+  "modernui.setting.zoom_factor.tooltip": "How many times closer the view is while zooming.",
+  "modernui.setting.zoom_smooth": "Smooth Zoom",
+  "modernui.setting.zoom_smooth.tooltip": "Ease the field of view in and out instead of snapping."
+}

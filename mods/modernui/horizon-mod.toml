@@ -1,0 +1,9 @@
+id = "modernui"
+name = "ModernUI (Rust) - Essentials"
+version = "0.1.0"
+description = "A focused Rust subset of ModernUI for Horizon: frosted blurred screen backgrounds, inactive and minimized window framerate limits, and the smooth 4x zoom key."
+authors = ["Rust port contributors"]
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+ported_from = { id = "modernui", version = "3.14.9.5", license = "LGPL-3.0-or-later", url = "https://www.curseforge.com/minecraft/mc-mods/modernui-unofficial-port" }

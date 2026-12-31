@@ -1,0 +1,8 @@
+id = "rustyfootsteps"
+name = "Rusty Footsteps"
+version = "0.1.0"
+description = "An original client-side footstep mod for Horizon: subtle pitch variation and layered vanilla sound details for chests, grass, magma, amethyst and piston heads. Not a copy of Presence Footsteps."
+authors = ["Rust port contributors"]
+api = "0.2"
+side = "client"
+capabilities = ["registries"]

@@ -1,0 +1,8 @@
+{
+  "key.pickup.item": "撿起物品",
+  "item.tooltip.pickup.keybind": "按下「%s」撿起",
+  "item.throw": "力量： %s",
+  "itemphysic.config.floating": "物品漂浮",
+  "itemphysic.config.burnable": "仅可燃物品会燃烧",
+  "itemphysic.config.animation": "地面静止姿态"
+}

@@ -1,0 +1,71 @@
+# Release all mods as .hmod assets
+
+name: Release mods
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (for example v0.1.0)"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      HORIZON_SDK_COMMIT: b7fad5b4222906033b3a3621924169e9256b1eee
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust 1.99.1 with wasm target
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component rust-src --target wasm32-unknown-unknown
+          rustup default 1.99.1
+
+      - name: Install cargo-horizon-mod
+        run: cargo install --locked --git https://github.com/horizon-rust/horizon --rev "$HORIZON_SDK_COMMIT" cargo-horizon-mod
+
+      - name: Build WebAssembly mods
+        run: |
+          set -eu
+          for mod in visuality zoomify itemphysic modernui rustyfootsteps; do
+            echo "::group::build $mod"
+            (cd "mods/$mod" && cargo horizon-mod build --wasm)
+            echo "::endgroup::"
+          done
+
+      - name: Package native-route mod
+        run: |
+          set -eu
+          cd mods/nrpw
+          # The direct builder writes the .hmod and then reports that mixins are built by
+          # the launcher; accept that documented exit when the package exists.
+          cargo horizon-mod build || test -f target/horizon-mod/nrpw.hmod
+          test -f target/horizon-mod/nrpw.hmod
+
+      - name: Collect packages
+        run: |
+          set -eu
+          mkdir -p dist
+          cp mods/visuality/target/horizon-mod/visuality.hmod dist/
+          cp mods/zoomify/target/horizon-mod/zoomify.hmod dist/
+          cp mods/itemphysic/target/horizon-mod/itemphysic.hmod dist/
+          cp mods/modernui/target/horizon-mod/modernui.hmod dist/
+          cp mods/rustyfootsteps/target/horizon-mod/rustyfootsteps.hmod dist/
+          cp mods/nrpw/target/horizon-mod/nrpw.hmod dist/
+          ls -lh dist
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -eu
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "$TAG" --notes "Rust mods for Horizon (Minecraft 26.4.1). Built from this repository; future updates are not guaranteed."
+          fi
+          gh release upload "$TAG" dist/*.hmod --clobber

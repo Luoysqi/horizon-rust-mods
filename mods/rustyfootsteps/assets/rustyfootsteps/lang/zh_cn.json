@@ -1,0 +1,13 @@
+{
+  "rustyfootsteps.setting.category.general": "通用",
+  "rustyfootsteps.setting.category.blocks": "方块",
+  "rustyfootsteps.setting.enabled": "启用脚步细节",
+  "rustyfootsteps.setting.volume": "脚步音量",
+  "rustyfootsteps.setting.volume.tooltip": "脚步及附加细节音效的音量倍率。",
+  "rustyfootsteps.setting.pitch_variation": "音高变化",
+  "rustyfootsteps.setting.pitch_variation.tooltip": "轻微改变每次脚步的音高，减少重复感。",
+  "rustyfootsteps.setting.extras": "方块附加音层",
+  "rustyfootsteps.setting.extras.tooltip": "为箱子、高草、岩浆块、紫水晶等方块叠加轻微的原版音效。",
+  "rustyfootsteps.setting.wooden_piston_heads": "活塞头木质音效",
+  "rustyfootsteps.setting.wooden_piston_heads.tooltip": "活塞头使用木质脚步声，活塞本体保持石质音效。"
+}

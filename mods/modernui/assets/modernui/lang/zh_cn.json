@@ -1,0 +1,21 @@
+{
+  "key.category.modernui": "ModernUI",
+  "modernui.key.zoom": "缩放（按住）",
+
+  "modernui.setting.blur_screens": "磨砂玻璃界面背景",
+  "modernui.setting.blur_screens.tooltip": "可用时用菜单模糊和柔和色调替代原版界面暗色渐变。",
+  "modernui.setting.screen_tint_opacity": "界面色调不透明度",
+  "modernui.setting.screen_tint_opacity.tooltip": "模糊界面上叠加色调的不透明度。",
+  "modernui.setting.category.window": "窗口",
+  "modernui.setting.inactive_fps": "窗口失焦帧率上限",
+  "modernui.setting.inactive_fps.tooltip": "游戏窗口失去焦点时的帧率上限。",
+  "modernui.setting.minimized_skip_rendering": "最小化时跳过渲染",
+  "modernui.setting.minimized_skip_rendering.tooltip": "窗口最小化时停止渲染和提交帧，游戏刻继续运行。",
+  "modernui.setting.category.zoom": "缩放",
+  "modernui.setting.zoom_enabled": "启用缩放",
+  "modernui.setting.zoom_enabled.tooltip": "按住缩放键拉近视野。",
+  "modernui.setting.zoom_factor": "缩放倍数",
+  "modernui.setting.zoom_factor.tooltip": "缩放时视野拉近的倍数。",
+  "modernui.setting.zoom_smooth": "平滑缩放",
+  "modernui.setting.zoom_smooth.tooltip": "平滑过渡视野缩放，而不是瞬间切换。"
+}

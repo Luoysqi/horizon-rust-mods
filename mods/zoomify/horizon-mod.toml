@@ -1,0 +1,9 @@
+id = "zoomify"
+name = "Zoomify (Rust)"
+version = "0.1.0"
+description = "A configurable zoom mod for Horizon: hold or toggle zoom, scroll to zoom further, transition curves, relative sensitivity, hand FOV and a separate secondary zoom."
+authors = ["Rust port contributors"]
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+ported_from = { id = "zoomify", version = "26.4.1", license = "LGPL-3.0-only", url = "https://github.com/isXander/Zoomify" }

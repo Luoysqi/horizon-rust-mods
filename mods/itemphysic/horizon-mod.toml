@@ -1,0 +1,9 @@
+id = "itemphysic"
+name = "ItemPhysic (Rust)"
+version = "0.1.0"
+description = "Dropped items float or sink by material, only burnable items burn in lava, despawn time is configurable and items lie still on the ground."
+authors = ["Rust port contributors"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "itemphysic", version = "26.4.1", license = "LGPL-3.0-or-later", url = "https://github.com/CreativeMD/ItemPhysic" }

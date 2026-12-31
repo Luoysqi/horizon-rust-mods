@@ -1,0 +1,13 @@
+{
+  "rustyfootsteps.setting.category.general": "General",
+  "rustyfootsteps.setting.category.blocks": "Blocks",
+  "rustyfootsteps.setting.enabled": "Enable Footstep Details",
+  "rustyfootsteps.setting.volume": "Step Volume",
+  "rustyfootsteps.setting.volume.tooltip": "Volume multiplier for the step and any layered detail.",
+  "rustyfootsteps.setting.pitch_variation": "Pitch Variation",
+  "rustyfootsteps.setting.pitch_variation.tooltip": "Slightly varies step pitch so repeated steps sound less mechanical.",
+  "rustyfootsteps.setting.extras": "Layered Block Details",
+  "rustyfootsteps.setting.extras.tooltip": "Adds quiet vanilla sound layers on chests, tall grass, magma, amethyst and similar blocks.",
+  "rustyfootsteps.setting.wooden_piston_heads": "Wooden Piston Heads",
+  "rustyfootsteps.setting.wooden_piston_heads.tooltip": "Make piston heads use the wooden step sound, while piston bodies stay stone."
+}
