@@ -21,7 +21,6 @@ Target: **Horizon (Minecraft: Java Edition 26.4.1 in Rust)**, pinned to signed S
 | Zoomify (Rust) | `mods/zoomify` | `zoomify.hmod` | Hold/toggle zoom, scroll zoom, 14 easing curves, secondary zoom. |
 | ItemPhysic (Rust) | `mods/itemphysic` | `itemphysic.hmod` | Floating/sinking items, burn rules, despawn extension, still ground pose. |
 | ModernUI (Rust) - Essentials | `mods/modernui` | `modernui.hmod` | Focused subset: frosted screen backgrounds, window FPS limits, smooth zoom. |
-| Rusty Footsteps | `mods/rustyfootsteps` | `rustyfootsteps.hmod` | Original replacement for Presence Footsteps; see its README for the licence reason. |
 | No Resource Pack Warnings (Rust) | `mods/nrpw` | `nrpw.hmod` | Native-route mod with two tiny mixins on the pack-list entry builders. |
 
 Each mod folder has its own README with features, settings, build instructions and a **Differences from the original** section. Build artifacts are attached to GitHub Releases by `.github/workflows/release.yml`.
@@ -42,4 +41,4 @@ The finished package is `target/horizon-mod/<id>.hmod`.
 
 ## Credits and licences
 
-Original projects, authors and licences are listed in each mod's `NOTICE` and licence file. Original authors did not make these ports and do not support them; report problems about these ports in this repository. Presence Footsteps is **not** ported or redistributed because its PolyForm Shield 1.0 licence does not permit publishing a competing port; `rustyfootsteps` is an independent mod built only on Horizon's API and vanilla sound events.
+Original projects, authors and licences are listed in each mod's `NOTICE` and licence file. Original authors did not make these ports and do not support them; report problems about these ports in this repository. Presence Footsteps is **not** ported or redistributed because its PolyForm Shield 1.0 licence does not permit publishing a competing port.

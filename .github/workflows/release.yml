@@ -32,7 +32,7 @@ jobs:
       - name: Build WebAssembly mods
         run: |
           set -eu
-          for mod in visuality zoomify itemphysic modernui rustyfootsteps; do
+          for mod in visuality zoomify itemphysic modernui; do
             echo "::group::build $mod"
             (cd "mods/$mod" && cargo horizon-mod build --wasm)
             echo "::endgroup::"
@@ -55,7 +55,6 @@ jobs:
           cp mods/zoomify/target/horizon-mod/zoomify.hmod dist/
           cp mods/itemphysic/target/horizon-mod/itemphysic.hmod dist/
           cp mods/modernui/target/horizon-mod/modernui.hmod dist/
-          cp mods/rustyfootsteps/target/horizon-mod/rustyfootsteps.hmod dist/
           cp mods/nrpw/target/horizon-mod/nrpw.hmod dist/
           ls -lh dist
 
