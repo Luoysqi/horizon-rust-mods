@@ -1,14 +1,11 @@
 {
   "key.category.zoomify.category": "Zoomify",
-  "zoomify.key.zoom": "Zoom (Hold)",
-  "zoomify.key.zoom_toggle": "Zoom (Toggle)",
+  "zoomify.key.zoom": "Zoom",
   "zoomify.key.zoom.secondary": "Secondary Zoom",
-
   "zoomify.setting.category.behaviour": "Behaviour",
   "zoomify.setting.category.scrolling": "Scrolling",
   "zoomify.setting.category.controls": "Controls",
   "zoomify.setting.category.secondary": "Secondary Zoom",
-
   "zoomify.setting.initial_zoom": "Initial Zoom",
   "zoomify.setting.initial_zoom.tooltip": "How many times closer the view is when zoom starts.",
   "zoomify.setting.zoom_in_time": "Zoom In Time",
@@ -37,7 +34,6 @@
   "zoomify.setting.zoom_time.tooltip": "Seconds the secondary zoom takes to ease in or out.",
   "zoomify.setting.secondary_hide_hud": "Hide HUD While Zooming",
   "zoomify.setting.secondary_hide_hud.tooltip": "Hide the HUD while the secondary zoom is active, like F1.",
-
   "zoomify.transition.instant": "Instant",
   "zoomify.transition.linear": "Linear",
   "zoomify.transition.ease_in_sine": "Ease In Sine",
@@ -51,5 +47,10 @@
   "zoomify.transition.ease_in_out_cubic": "Ease In Out Cubic",
   "zoomify.transition.ease_in_exp": "Ease In Exponential",
   "zoomify.transition.ease_out_exp": "Ease Out Exponential",
-  "zoomify.transition.ease_in_out_exp": "Ease In Out Exponential"
+  "zoomify.transition.ease_in_out_exp": "Ease In Out Exponential",
+  "zoomify.key.zoom.in": "Scroll Zoom In",
+  "zoomify.key.zoom.out": "Scroll Zoom Out",
+  "zoomify.setting.zoom_key_behaviour": "Zoom Key Behaviour",
+  "zoomify.setting.keybind_scrolling": "Keybind Scrolling",
+  "zoomify.setting.scroll_smoothness": "Scroll Zoom Smoothness"
 }

@@ -26,5 +26,13 @@
   "visuality.setting.water_circle_density": "水波粒子密度",
   "visuality.setting.water_circle_radius": "水波粒子半径",
   "visuality.setting.hit_particles": "实体受击粒子",
-  "visuality.setting.shiny_blocks": "闪亮方块粒子"
+  "visuality.setting.shiny_blocks": "闪亮方块粒子",
+  "visuality.setting.water_circles": "水波粒子",
+  "visuality.setting.water_circles_colored": "水波粒子着色",
+  "visuality.setting.water_circles_density": "水波粒子密度",
+  "visuality.setting.water_circles_radius": "水波粒子半径",
+  "visuality.setting.hit_particle_entries": "受击粒子列表",
+  "visuality.setting.shiny_armor": "闪亮盔甲",
+  "visuality.setting.shiny_armor_entries": "闪亮盔甲列表",
+  "visuality.setting.shiny_block_entries": "闪亮方块列表"
 }

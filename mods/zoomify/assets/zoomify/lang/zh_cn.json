@@ -1,14 +1,11 @@
 {
   "key.category.zoomify.category": "Zoomify 缩放",
-  "zoomify.key.zoom": "缩放（按住）",
-  "zoomify.key.zoom_toggle": "缩放（切换）",
+  "zoomify.key.zoom": "缩放",
   "zoomify.key.zoom.secondary": "副缩放",
-
   "zoomify.setting.category.behaviour": "行为",
   "zoomify.setting.category.scrolling": "滚轮缩放",
   "zoomify.setting.category.controls": "控制",
   "zoomify.setting.category.secondary": "副缩放",
-
   "zoomify.setting.initial_zoom": "初始缩放倍数",
   "zoomify.setting.initial_zoom.tooltip": "开始缩放时视野拉近的倍数。",
   "zoomify.setting.zoom_in_time": "放大耗时",
@@ -37,7 +34,6 @@
   "zoomify.setting.zoom_time.tooltip": "副缩放放大或退出所需的秒数。",
   "zoomify.setting.secondary_hide_hud": "缩放时隐藏 HUD",
   "zoomify.setting.secondary_hide_hud.tooltip": "副缩放启用时隐藏 HUD，类似按 F1。",
-
   "zoomify.transition.instant": "立即",
   "zoomify.transition.linear": "线性",
   "zoomify.transition.ease_in_sine": "正弦缓入",
@@ -51,5 +47,10 @@
   "zoomify.transition.ease_in_out_cubic": "三次缓入缓出",
   "zoomify.transition.ease_in_exp": "指数缓入",
   "zoomify.transition.ease_out_exp": "指数缓出",
-  "zoomify.transition.ease_in_out_exp": "指数缓入缓出"
+  "zoomify.transition.ease_in_out_exp": "指数缓入缓出",
+  "zoomify.key.zoom.in": "滚轮放大",
+  "zoomify.key.zoom.out": "滚轮缩小",
+  "zoomify.setting.zoom_key_behaviour": "缩放按键模式",
+  "zoomify.setting.keybind_scrolling": "使用按键缩放",
+  "zoomify.setting.scroll_smoothness": "滚轮缩放平滑度"
 }

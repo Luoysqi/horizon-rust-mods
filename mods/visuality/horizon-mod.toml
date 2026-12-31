@@ -7,3 +7,7 @@ api = "0.2"
 side = "client"
 capabilities = ["registries"]
 ported_from = { id = "visuality", version = "26.4", license = "MIT", url = "https://github.com/PinkGoosik/visuality" }
+
+[wasm]
+sha512 = "7da85ec58e92cd53bc9dee8f0bd2d9825eaa40b5a02a9ca943ba6a0be52ad7f9089dc39a39db381f5c06ae9420c3c9f7fef8f1ca8b0e5f9e08fc69e43d998bc0"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

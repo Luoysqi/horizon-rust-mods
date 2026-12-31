@@ -1,39 +1,20 @@
 # ItemPhysic (Rust)
 
-Dropped-item physics and presentation for **Horizon (Minecraft 26.4.1)**, ported in behaviour from [ItemPhysic](https://github.com/CreativeMD/ItemPhysic).
+Source-based Horizon port of [ItemPhysic](https://github.com/CreativeMD/ItemPhysic) (LGPL-3.0-or-later, revision `9594350`) for Minecraft 26.4.1.
 
-## Features
+## Ported from upstream source
 
-- **Floating and sinking items**: wooden, plant-fibre, wool and similar items get buoyancy in water; stone, metal and other dense items get a small sinking push.
-- **Only burnable items burn**: non-burnable items are extinguished and protected from lava/fire destruction; burnable items keep vanilla behaviour.
-- **Configurable despawn time** from 300 to 1800 seconds (vanilla 300; longer lifetimes are added through `item_expire`).
-- **Still ground pose**: dropped items stop bobbing and spinning on the client, keep a fixed varied yaw, and can be scaled (0.5x–2.0x). Gameplay ticking, pickup and collision stay vanilla.
-- Configuration file: `config/itemphysic-common.toml`.
+- `ItemPhysicConfig` defaults: `swimming_items`, `burning_items`, `undestroyable_items`, `vanilla_flow_behavior`, `vanilla_rendering`, `vanilla_rendered`.
+- `ItemPhysicServer.updatePre` fluid force: swim items use `min(0.04, 0.1 - vy)` while `vy < 0.1`; other items get `-0.02 / viscosity`; fast-sinking items (`vy < -0.1`) get `vy *= 0.8`; lava uses viscosity 2.
+- Horizontal fluid damping `1 / (1.2 * viscosity)` unless vanilla flow behavior is enabled.
+- Non-burning items are extinguished; undestroyable items are protected; non-burnable lava items cancel their vanilla tick to avoid lava destruction.
+- Dropped-item rendering (`ItemEntityRendererMixin`): default item is laid flat (X 90°, entity yaw), offset by bob offset, and uses ground display context unless vanilla rendering is selected or the item is listed in `vanilla_rendered`.
+- Material matching follows the upstream material/tag classes (wood, planks, logs, wool, leaves, flowers, ice, snow, soft plant items, extra burning list).
 
-```toml
-floating_items = true
-burnable_only = true
-enhanced_animation = true
-item_scale = 1.0
-despawn_time_seconds = 300
-```
+## Known gaps in the Horizon API
 
-## Differences from the original
-
-- **Custom pickup, custom throw, pickup tooltips, igniting items, cactus immunity and custom despawn under 300 seconds are not ported.** Vanilla pickup/throw remain; `item_expire` can only extend lifetime, so values below 300 s add nothing.
-- Material classes are a compact built-in keyword table for vanilla items and common modded naming patterns, not a full density/material table. Unknown items default to sinking and non-burnable.
-- Non-burnable items inside lava have their tick paused to prevent vanilla's unconditional item destruction; they resume if the lava moves away.
-- The ground animation is a still item at a fixed yaw with an optional scale, not the original's full per-item animation model.
-- Uses a single TOML file instead of CreativeCore's config UI and does not require CreativeCore or IGCM.
-- Unit tests cover parsing and material rules; no live Horizon play-test was possible in the build environment.
-
-## Credits
-
-Original authors: CreativeMD and contributors. Original licence: LGPL-3.0-or-later (see `LICENSE.itemphysic`, `NOTICE`). The icon and language files are from the original project; the Rust code is new.
-
-## Build
-
-```sh
-cargo horizon-mod build --wasm
-# target/horizon-mod/itemphysic.hmod
-```
+- Custom pickup ranges, custom throw charging, pickup tooltips, cactus damage immunity, fall sounds and block offset rendering are not ported (no corresponding public hooks; an entity tick/mixin would be required).
+- Vanilla fluid force cannot be cancelled from the public tick hook, so horizontal damping is applied on top of vanilla flow.
+- Burning damage ticks are omitted because item-entity damage cancellation is not exposed; only extinguish/undestroyable/lava protection is applied.
+- The renderer reads the entity's synced pitch/yaw instead of maintaining the original per-frame rotation accumulator.
+- No live Horizon play-test was possible; unit tests and `cargo horizon-mod check` pass.

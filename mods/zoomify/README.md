@@ -1,31 +1,19 @@
 # Zoomify (Rust)
 
-A configurable zoom mod for **Horizon (Minecraft 26.4.1)**, built on Horizon's typed `zoom`, input, FOV and HUD hooks.
+Source-based Horizon port of [Zoomify](https://github.com/isXander/Zoomify) (LGPL-3.0-or-later, revision `9254ed2`) for Minecraft 26.4.1.
 
-## Features
+## Ported from upstream source
 
-- **Hold zoom** on `C` (rebindable in Options > Controls).
-- **Toggle zoom** and **Secondary zoom** keybinds (unbound by default).
-- **Scroll zoom** while zooming, with a configurable step count and multiplier.
-- **14 easing curves** with separate zoom-in and zoom-out durations.
-- **Relative mouse sensitivity** scaled by the zoom factor.
-- **Hand FOV** follows the world zoom when enabled.
-- **Secondary zoom** has its own amount, timings and optional HUD hiding.
-- Every setting is on the mod's page in **Options > Mods**.
+- `ZoomifySettings` defaults: initialZoom 4, zoom in/out 1.0/0.5 s, EaseOutExponential, affectHandFov true, retainZoomSteps false, scrollZoom true, scrollStepCount 10, zoomPerStep 150 (1.5x), scrollZoomSmoothness 70, relativeSensitivity 100, secondaryZoomAmount 4, secondary times 10.0/1.0 s, secondaryHideHUD true.
+- All 14 `TransitionType` curves including 1023-normalised exponential curves and inverses/opposites.
+- `Interpolator.kt` (`TransitionInterpolator`, `SmoothInterpolator`, `TimedInterpolator`) and the `ZoomHelper` state machine: normalized initial/scroll interpolation, geometric scroll tiers, min scroll tier back to 1x, reset multiplier, independent secondary helper, multiplicative main × secondary divisor.
+- Input mapping: `C` hold or toggle via `zoom_key_behaviour`, `F6` secondary toggle, optional scroll-in/out keybinds, mouse wheel while zooming respects `scroll_zoom` and `keybind_scrolling`.
+- Relative mouse sensitivity formula from `MouseMixin` and hand FOV division from `CameraMixin`.
 
-## Differences from the original
+## Known gaps in the Horizon API
 
-- Spyglass override/combine modes, spyglass overlay/sound options, cinematic camera smoothing, relative view bobbing, keybind-scrolling mode and automatic conflicting-keybind unbinding are **not ported**: Horizon's `zoom` hook does not expose those controls, and the spyglass view still wins over mod zoom.
-- Configuration uses Horizon's native mod settings page instead of YACL; the config file name and preset/migration actions are therefore absent.
-- Secondary zoom and toggle zoom default to unbound keys instead of guessing extra defaults. Hold zoom stays on `C`.
-- Default values, transition curves (including the 1023-normalised exponential curves) and the main zoom state logic are translated from upstream `ZoomifySettings.kt`, `TransitionType.kt` and `ZoomHelper.kt` at revision `9254ed2`.
-- Verified by unit tests only in this repository; see the release notes for build status. No gameplay test on a running Horizon instance was possible in the build environment.
-
-## Build
-
-```sh
-cargo horizon-mod build --wasm
-# target/horizon-mod/zoomify.hmod
-```
-
-Pinned API build: `b7fad5b4222906033b3a3621924169e9256b1eee`. Original: https://github.com/isXander/Zoomify (LGPL-3.0-only; see `LICENSE.zoomify` and `NOTICE`).
+- Spyglass combine/override modes, overlay visibility and spyglass sound options are not ported: Horizon's typed `zoom` hook gives priority to the spyglass view and exposes no overlay-control hook.
+- `cinematicCamera` smoothing and `relativeViewBobbing` are not ported (no public camera-smoothing/view-bobbing hooks).
+- Per-frame `tickDelta` interpolation is evaluated at client-tick granularity because the `zoom` hook has no partial-tick argument.
+- Keybind conflict unbinding and YACL config screen/presets are not ported; settings use Horizon's native mod settings page.
+- No live Horizon play-test was possible; unit tests and `cargo horizon-mod check` pass.

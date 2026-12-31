@@ -7,3 +7,7 @@ api = "0.2"
 side = "client"
 capabilities = ["registries"]
 ported_from = { id = "modernui", version = "3.14.9.5", license = "LGPL-3.0-or-later", url = "https://www.curseforge.com/minecraft/mc-mods/modernui-unofficial-port" }
+
+[wasm]
+sha512 = "dbfe97316fb244e1afd39f310aeb2641c0d6d27786a43d78d8c558835e34e97fba0ffd9658b2f80f4a999c8dae6dae43bd12394629e88281f6d4e8340b56a9b5"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

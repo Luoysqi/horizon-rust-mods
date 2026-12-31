@@ -7,3 +7,7 @@ api = "0.2"
 side = "both"
 capabilities = ["registries"]
 ported_from = { id = "itemphysic", version = "26.4.1", license = "LGPL-3.0-or-later", url = "https://github.com/CreativeMD/ItemPhysic" }
+
+[wasm]
+sha512 = "b6adec47a210c9c13e95f77dc0f1e3b2cc2673db67c8529d6f73abe6d301c16f1db9c8da4ced697cae88b02cd2da1812f712f7a350eeee7f38adf16182b1b280"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

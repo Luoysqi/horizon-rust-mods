@@ -1,13 +1,14 @@
-ModernUI (Rust) - Essentials is a focused subset of ModernUI for Horizon.
+ModernUI (Rust) - Essentials is a source-based client subset of ModernUI for Horizon.
 
 Original framework author: BloCamLimb
 Unofficial port authors: Huziyang520, DragonHua and contributors
 Original project: https://www.curseforge.com/minecraft/mc-mods/modernui-unofficial-port
+Upstream source: https://github.com/Huziyang520/ModernUI-Unofficial-Port
 Original licence: LGPL-3.0-or-later, reproduced in LICENSE.modernui
+Source revision used: 61a1668
 
-Taken from the original: the idea and names of a few client-side features (frosted/blurred
-screen backgrounds, inactive/minimized window FPS limits and a smooth zoom key). No Java
-code, shaders or other assets were copied. The full ModernUI view system, text engine and
-Arc3D renderer are not included.
-
-The original authors did not make this port and do not support it.
+Translated from the original: ConfigImpl client defaults (blurEffect, additionalBlurEffect,
+background color #99000000, blurRadius 7, animationDuration 200, framerateInactive 60),
+BlurHandler background/tint and blacklist rules, MixinFramerateLimitTracker inactive FPS
+cap, and UIManager.applyZoomFrame C-key 4x smooth zoom. No shaders, fonts or UI assets are
+copied. The full view system, text layout engine and Arc3D renderer are not included.

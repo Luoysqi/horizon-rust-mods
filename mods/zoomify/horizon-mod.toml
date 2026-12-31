@@ -7,3 +7,7 @@ api = "0.2"
 side = "client"
 capabilities = ["registries"]
 ported_from = { id = "zoomify", version = "26.4.1", license = "LGPL-3.0-only", url = "https://github.com/isXander/Zoomify" }
+
+[wasm]
+sha512 = "f9e4b4f366a04d32023203a53da0265a8f357855f29c7d48b48f2fe86175a048f71fc504673fad9e8c077ebc5838487777ffe1bbc6dc094c10b53f6186a208ae"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

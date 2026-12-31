@@ -1,101 +1,125 @@
-//! Pure trigger and placement rules for Visuality's particles.
+//! Pure trigger and placement rules transcribed from Visuality's Java source.
 
-/// The ambient particle family chosen for a block.
+pub const DEFAULT_HIT_PARTICLES: &[&str] = &[
+    "minecraft:skeleton/visuality:bone",
+    "minecraft:skeleton_horse/visuality:bone",
+    "minecraft:stray/visuality:bone",
+    "minecraft:wither_skeleton/visuality:wither_bone",
+    "minecraft:chicken/visuality:feather",
+    "minecraft:villager/visuality:emerald",
+    "minecraft:zombie_villager/visuality:emerald",
+];
+
+pub const DEFAULT_SHINY_ARMOR: &[&str] = &[
+    "minecraft:golden_helmet",
+    "minecraft:golden_chestplate",
+    "minecraft:golden_leggings",
+    "minecraft:golden_boots",
+    "minecraft:diamond_helmet",
+    "minecraft:diamond_chestplate",
+    "minecraft:diamond_leggings",
+    "minecraft:diamond_boots",
+];
+
+pub const DEFAULT_SHINY_BLOCKS: &[&str] = &[
+    "#minecraft:gold_ores",
+    "#minecraft:diamond_ores",
+    "#minecraft:emerald_ores",
+    "minecraft:amethyst_cluster",
+];
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Ambient {
-    Sparkle,
-    Soul,
+pub enum HitParticle {
+    Bone,
+    WitherBone,
+    Feather,
+    Emerald,
 }
 
-/// The particle kinds this mod can emit.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum SpawnKind {
-    Sparkle,
-    Soul,
-    Charge,
-    WaterCircle,
-    SlimeBlob(u8),
-}
-
-/// Blocks that emit crystal or shiny-block sparkles.
-#[allow(dead_code)]
-pub fn ambient_for(block_id: &str) -> Option<Ambient> {
-    let path = block_id.strip_prefix("minecraft:").unwrap_or(block_id);
-    match path {
-        "amethyst_cluster"
-        | "large_amethyst_bud"
-        | "medium_amethyst_bud"
-        | "small_amethyst_bud"
-        | "budding_amethyst"
-        | "amethyst_block"
-        | "end_rod"
-        | "beacon"
-        | "diamond_block"
-        | "emerald_block"
-        | "sea_lantern"
-        | "glowstone" => Some(Ambient::Sparkle),
-        "soul_sand" | "soul_soil" | "soul_fire" => Some(Ambient::Soul),
+pub fn default_hit_particle(entity_id: &str) -> Option<HitParticle> {
+    match entity_id.strip_prefix("minecraft:").unwrap_or(entity_id) {
+        "skeleton" | "skeleton_horse" | "stray" => Some(HitParticle::Bone),
+        "wither_skeleton" => Some(HitParticle::WitherBone),
+        "chicken" => Some(HitParticle::Feather),
+        "villager" | "zombie_villager" => Some(HitParticle::Emerald),
         _ => None,
     }
 }
 
-/// Stable integer hash over a block position and a counter.
-pub fn hash_u64(counter: u64, pos: [i32; 3], salt: u64) -> u64 {
-    let mut x = counter.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ salt;
-    x ^= (pos[0] as i64 as u64).wrapping_mul(0xBF58_476D_1CE4_E5B9);
-    x ^= (pos[1] as i64 as u64).wrapping_mul(0x94D0_49BB_1331_11EB);
-    x ^= (pos[2] as i64 as u64).wrapping_mul(0xD6E8_FEB8_6659_FD93);
+/// Parse configured `entity/particle` pairs from `VisualityConfig.hitParticleEntries`.
+pub fn parse_hit_entry(entry: &str) -> Option<(String, HitParticle)> {
+    let (entity, particle) = entry.split_once('/')?;
+    let kind = match particle {
+        "visuality:bone" => HitParticle::Bone,
+        "visuality:wither_bone" => HitParticle::WitherBone,
+        "visuality:feather" | "visuality:cold_feather" | "visuality:warm_feather" => {
+            HitParticle::Feather
+        }
+        "visuality:emerald" => HitParticle::Emerald,
+        _ => return None,
+    };
+    Some((entity.to_string(), kind))
+}
+
+/// The upstream mixin set `ticksDelay = 10` per victim before spawning hit particles.
+pub const HIT_COOLDOWN_TICKS: i32 = 10;
+
+/// `SlimeEntityMixin.spawnSlimeParticle`: size 1 small, size 2 medium, anything else big.
+pub fn slime_variant_for_size(size: i32) -> u8 {
+    match size {
+        1 => 0,
+        2 => 1,
+        _ => 2,
+    }
+}
+
+/// Infer the vanilla slime size from its bounding-box height on the client.
+pub fn slime_size_from_height(height: f64) -> i32 {
+    if height <= 0.6 {
+        1
+    } else if height <= 1.2 {
+        2
+    } else {
+        4
+    }
+}
+
+/// `LivingEntityMixin.spawnHitParticles` uses `random.nextInt(3)`.
+pub fn default_hit_count(seed: u64) -> usize {
+    (seed % 3) as usize
+}
+
+/// `ShinyArmorRegistry.isShiny` against the default item list.
+pub fn is_default_shiny_armor(item_id: &str) -> bool {
+    DEFAULT_SHINY_ARMOR.contains(&item_id)
+}
+
+/// `ShinyBlockRegistry.isShiny` direct id entries (tag entries are handled by the host).
+pub fn is_direct_shiny_block(entry: &str, block_id: &str) -> bool {
+    !entry.starts_with('#') && entry == block_id
+}
+
+/// `CirclesOnWaterEvent`: count = nextInt(density) + density / 2.
+pub fn water_circle_attempts(random_value: u64, density: i32) -> i32 {
+    if density <= 0 {
+        return 0;
+    }
+    (random_value % density as u64) as i32 + density / 2
+}
+
+/// Stable deterministic unit float in `0.0..1.0`.
+pub fn unit(seed: u64, salt: u64) -> f32 {
+    let mut x = seed ^ salt.wrapping_mul(0x9E37_79B9_7F4A_7C15);
     x ^= x >> 30;
     x = x.wrapping_mul(0xBF58_476D_1CE4_E5B9);
     x ^= x >> 27;
     x = x.wrapping_mul(0x94D0_49BB_1331_11EB);
-    x ^ (x >> 31)
+    x ^= x >> 31;
+    (x >> 40) as f32 / (1u32 << 24) as f32
 }
 
-/// A unit float in `0.0..1.0` derived from the hash.
-pub fn unit(counter: u64, pos: [i32; 3], salt: u64) -> f32 {
-    (hash_u64(counter, pos, salt) >> 40) as f32 / (1u32 << 24) as f32
-}
-
-/// A signed offset in `-0.5..0.5`.
-pub fn jitter(counter: u64, pos: [i32; 3], salt: u64) -> f32 {
-    unit(counter, pos, salt) - 0.5
-}
-
-/// Whether an ambient particle should spawn for this pick: roughly one in `every`.
-pub fn ambient_due(counter: u64, pos: [i32; 3], every: u64) -> bool {
-    let every = every.max(1);
-    hash_u64(counter, pos, 0xA14B_1E5) % every == 0
-}
-
-/// Number of blob particles a slime leaves when landing, scaled by vanilla size.
-pub fn slime_blob_count(size: i32) -> usize {
-    match size {
-        i32::MIN..=0 => 3,
-        1 => 4,
-        2 => 6,
-        _ => 8,
-    }
-}
-
-/// Which blob size variant to draw for a slime of `size`.
-pub fn slime_blob_variant(index: usize, size: i32) -> u8 {
-    let base = match size {
-        i32::MIN..=0 => 0,
-        1 => 1,
-        _ => 2,
-    };
-    ((base + index as i32) % 3) as u8
-}
-
-/// Particles emitted for one hurt notice, by whether the victim is a player.
-pub fn hit_particle_count(is_player: bool) -> usize {
-    if is_player { 8 } else { 6 }
-}
-
-/// Approach detection for landing slimes: returns true on an airborne -> grounded edge.
-pub fn landed(previous: Option<bool>, grounded_now: bool) -> bool {
-    matches!(previous, Some(false)) && grounded_now
+pub fn jitter(seed: u64, salt: u64) -> f32 {
+    unit(seed, salt) - 0.5
 }
 
 #[cfg(test)]
@@ -103,48 +127,37 @@ mod tests {
     use super::*;
 
     #[test]
-    fn ambient_blocks_are_recognised_with_or_without_namespace() {
-        assert_eq!(ambient_for("minecraft:amethyst_cluster"), Some(Ambient::Sparkle));
-        assert_eq!(ambient_for("soul_sand"), Some(Ambient::Soul));
-        assert_eq!(ambient_for("minecraft:stone"), None);
+    fn defaults_match_visuality_config() {
+        assert_eq!(DEFAULT_HIT_PARTICLES.len(), 7);
+        assert_eq!(DEFAULT_SHINY_ARMOR.len(), 8);
+        assert_eq!(DEFAULT_SHINY_BLOCKS.len(), 4);
+        assert!(DEFAULT_SHINY_BLOCKS.contains(&"#minecraft:gold_ores"));
+        assert!(DEFAULT_SHINY_BLOCKS.contains(&"minecraft:amethyst_cluster"));
     }
 
     #[test]
-    fn ambient_due_is_stable_and_bounded() {
-        let mut due = 0;
-        for counter in 0..2400 {
-            if ambient_due(counter, [3, 64, -9], 24) {
-                due += 1;
-            }
-        }
-        assert!(due > 50 && due < 150, "due {due}");
+    fn hit_particle_mapping_matches_mixin_defaults() {
+        assert_eq!(default_hit_particle("minecraft:stray"), Some(HitParticle::Bone));
+        assert_eq!(default_hit_particle("minecraft:wither_skeleton"), Some(HitParticle::WitherBone));
+        assert_eq!(default_hit_particle("minecraft:chicken"), Some(HitParticle::Feather));
+        assert_eq!(default_hit_particle("minecraft:zombie_villager"), Some(HitParticle::Emerald));
+        assert_eq!(default_hit_particle("minecraft:zombie"), None);
+        assert!(parse_hit_entry("minecraft:skeleton/visuality:bone").is_some());
     }
 
     #[test]
-    fn unit_and_jitter_stay_in_range() {
-        for counter in 0..100 {
-            let u = unit(counter, [counter as i32, -4, 7], 33);
-            assert!((0.0..1.0).contains(&u));
-            let j = jitter(counter, [counter as i32, -4, 7], 33);
-            assert!((-0.5..0.5).contains(&j));
-        }
+    fn slime_variants_match_size_switch() {
+        assert_eq!(slime_variant_for_size(1), 0);
+        assert_eq!(slime_variant_for_size(2), 1);
+        assert_eq!(slime_variant_for_size(4), 2);
+        assert_eq!(slime_size_from_height(0.52), 1);
+        assert_eq!(slime_size_from_height(1.02), 2);
     }
 
     #[test]
-    fn slime_landing_needs_airborne_previous_tick() {
-        assert!(landed(Some(false), true));
-        assert!(!landed(Some(true), true));
-        assert!(!landed(None, true));
-        assert!(!landed(Some(false), false));
-    }
-
-    #[test]
-    fn slime_blobs_scale_with_size() {
-        assert!(slime_blob_count(0) < slime_blob_count(1));
-        assert!(slime_blob_count(1) < slime_blob_count(2));
-        assert!(slime_blob_count(4) >= 8);
-        for i in 0..8 {
-            assert!(slime_blob_variant(i, 2) < 3);
-        }
+    fn water_attempts_use_density_half_offset() {
+        assert_eq!(water_circle_attempts(3, 10), 8);
+        assert_eq!(water_circle_attempts(9, 10), 14);
+        assert_eq!(water_circle_attempts(0, 0), 0);
     }
 }

@@ -1,10 +1,14 @@
-ItemPhysic (Rust) is a port of ItemPhysic to Horizon.
+ItemPhysic (Rust) is a source-based port of ItemPhysic to Horizon.
 
 Original authors: CreativeMD and ItemPhysic contributors
 Original project: https://github.com/CreativeMD/ItemPhysic
 Original licence: LGPL-3.0-or-later, reproduced in LICENSE.itemphysic
+Source revision used: 9594350
 
-Taken from the original: behaviour, configuration concepts, icon and language file. The Rust
-implementation in src/ was written for Horizon without copying the original Java code.
+Translated from the original: ItemPhysicConfig default item lists, ItemPhysicServer
+updatePre/update/fireImmune buoyancy and fluid damping formulas, ItemEntityRendererMixin
+display transform, and the vanilla_rendering/vanilla_rendered escape hatches. The Rust
+implementation uses Horizon's public entity tick and item render hooks; unsupported
+mixin behaviours are listed in README.md.
 
 The original authors did not make this port and do not support it.
