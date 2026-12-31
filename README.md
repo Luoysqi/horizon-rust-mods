@@ -42,4 +42,4 @@ The finished package is `target/horizon-mod/<id>.hmod`.
 
 ## Credits and licences
 
-Original projects, authors and licences are listed in each mod's `NOTICE`, `PORT.md` and licence file. Original authors did not make these ports and do not support them; report problems about these ports in this repository. Presence Footsteps is **not** ported or redistributed because its PolyForm Shield 1.0 licence does not permit publishing a competing port; `rustyfootsteps` is an independent mod built only on Horizon's API and vanilla sound events.
+Original projects, authors and licences are listed in each mod's `NOTICE` and licence file. Original authors did not make these ports and do not support them; report problems about these ports in this repository. Presence Footsteps is **not** ported or redistributed because its PolyForm Shield 1.0 licence does not permit publishing a competing port; `rustyfootsteps` is an independent mod built only on Horizon's API and vanilla sound events.
