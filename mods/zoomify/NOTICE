@@ -1,10 +1,14 @@
-Zoomify (Rust) is a port of Zoomify to Horizon.
+Zoomify (Rust) is a source-based port of Zoomify to Horizon.
 
 Original author: isXander and Zoomify contributors
 Original project: https://github.com/isXander/Zoomify
-Original licence: LGPL-3.0-only, reproduced in LICENSE.zoomify
+Original licence: LGPL-3.0-or-later, reproduced in LICENSE.zoomify
 
-Taken from the original: behaviour and configuration concepts only; no Java code or assets
-were copied. The Rust implementation is built on Horizon's typed zoom and input hooks.
+Source revision used: 9254ed2 (2026-12-09).
+The Rust implementation translates the ZoomifySettings defaults, TransitionType
+curves and ZoomHelper logic from the upstream Kotlin/Java source into Horizon's
+typed zoom and input hooks. Modifications: settings are registered through
+Horizon's native mod settings API; spyglass-only controls that Horizon does not
+expose are omitted and listed in README.md.
 
 The original authors did not make this port and do not support it.

@@ -71,20 +71,21 @@ struct Config {
 impl Default for Config {
     fn default() -> Self {
         Self {
+            // Defaults match ZoomifySettings.kt in the upstream LGPL-3.0 source.
             initial_zoom: 4.0,
-            zoom_in_time: 0.15,
-            zoom_out_time: 0.15,
-            zoom_in_transition: Transition::EaseInOutSine,
-            zoom_out_transition: Transition::EaseInOutSine,
-            affect_hand_fov: false,
+            zoom_in_time: 1.0,
+            zoom_out_time: 0.5,
+            zoom_in_transition: Transition::EaseOutExponential,
+            zoom_out_transition: Transition::EaseOutExponential,
+            affect_hand_fov: true,
             scroll_zoom: true,
-            scroll_steps: 5,
-            zoom_per_step: 1.25,
-            retain_steps: true,
+            scroll_steps: 10,
+            zoom_per_step: 1.5,
+            retain_steps: false,
             relative_sensitivity: true,
-            secondary_amount: 8.0,
-            secondary_in_time: 0.4,
-            secondary_out_time: 0.3,
+            secondary_amount: 4.0,
+            secondary_in_time: 10.0,
+            secondary_out_time: 1.0,
             secondary_hide_hud: true,
         }
     }
@@ -323,9 +324,9 @@ fn register_settings(reg: &mut dyn Registrar) -> Result<(), String> {
             OPT_ZOOM_IN_TIME,
             "zoomify.setting.zoom_in_time",
             0.0,
-            2.0,
+            10.0,
             0.05,
-            0.15,
+            1.0,
         )
         .tooltip("zoomify.setting.zoom_in_time.tooltip"),
     );
@@ -334,9 +335,9 @@ fn register_settings(reg: &mut dyn Registrar) -> Result<(), String> {
             OPT_ZOOM_OUT_TIME,
             "zoomify.setting.zoom_out_time",
             0.0,
-            2.0,
+            10.0,
             0.05,
-            0.15,
+            0.5,
         )
         .tooltip("zoomify.setting.zoom_out_time.tooltip"),
     );
@@ -345,7 +346,7 @@ fn register_settings(reg: &mut dyn Registrar) -> Result<(), String> {
             OPT_ZOOM_IN_TRANSITION,
             "zoomify.setting.zoom_in_transition",
             TRANSITION_OPTIONS,
-            4,
+            12,
         )
         .tooltip("zoomify.setting.transition.tooltip"),
     );
@@ -354,12 +355,12 @@ fn register_settings(reg: &mut dyn Registrar) -> Result<(), String> {
             OPT_ZOOM_OUT_TRANSITION,
             "zoomify.setting.zoom_out_transition",
             TRANSITION_OPTIONS,
-            4,
+            12,
         )
         .tooltip("zoomify.setting.transition.tooltip"),
     );
     specs.push(
-        mod_api::SettingSpec::toggle(OPT_AFFECT_HAND_FOV, "zoomify.setting.affect_hand_fov", false)
+        mod_api::SettingSpec::toggle(OPT_AFFECT_HAND_FOV, "zoomify.setting.affect_hand_fov", true)
             .tooltip("zoomify.setting.affect_hand_fov.tooltip"),
     );
     specs.push(
@@ -373,7 +374,7 @@ fn register_settings(reg: &mut dyn Registrar) -> Result<(), String> {
             0.0,
             10.0,
             1.0,
-            5.0,
+            10.0,
         )
         .tooltip("zoomify.setting.scroll_steps.tooltip"),
     );
@@ -382,14 +383,14 @@ fn register_settings(reg: &mut dyn Registrar) -> Result<(), String> {
             OPT_ZOOM_PER_STEP,
             "zoomify.setting.zoom_per_step",
             1.05,
-            2.0,
+            3.0,
             0.05,
-            1.25,
+            1.5,
         )
         .tooltip("zoomify.setting.zoom_per_step.tooltip"),
     );
     specs.push(
-        mod_api::SettingSpec::toggle(OPT_RETAIN_STEPS, "zoomify.setting.retain_steps", true)
+        mod_api::SettingSpec::toggle(OPT_RETAIN_STEPS, "zoomify.setting.retain_steps", false)
             .tooltip("zoomify.setting.retain_steps.tooltip"),
     );
     specs.push(
@@ -404,10 +405,10 @@ fn register_settings(reg: &mut dyn Registrar) -> Result<(), String> {
         mod_api::SettingSpec::range(
             OPT_SECONDARY_AMOUNT,
             "zoomify.setting.secondary_amount",
-            2.0,
-            32.0,
             1.0,
-            8.0,
+            50.0,
+            1.0,
+            4.0,
         )
         .tooltip("zoomify.setting.secondary_amount.tooltip"),
     );
@@ -416,9 +417,9 @@ fn register_settings(reg: &mut dyn Registrar) -> Result<(), String> {
             OPT_SECONDARY_IN_TIME,
             "zoomify.setting.secondary_in_time",
             0.0,
-            3.0,
+            30.0,
             0.05,
-            0.4,
+            10.0,
         )
         .tooltip("zoomify.setting.zoom_time.tooltip"),
     );
@@ -427,9 +428,9 @@ fn register_settings(reg: &mut dyn Registrar) -> Result<(), String> {
             OPT_SECONDARY_OUT_TIME,
             "zoomify.setting.secondary_out_time",
             0.0,
-            3.0,
+            30.0,
             0.05,
-            0.3,
+            1.0,
         )
         .tooltip("zoomify.setting.zoom_time.tooltip"),
     );
@@ -570,11 +571,11 @@ mod tests {
     fn hold_key_zooms_in_and_release_returns_to_normal() {
         let cfg = Config::default();
         let mut state = ZoomState::default();
-        for _ in 0..10 {
+        for _ in 0..25 {
             state.tick(true, true, false, false, &cfg);
         }
         assert!(state.factor() > 3.9, "factor {}", state.factor());
-        for _ in 0..10 {
+        for _ in 0..15 {
             state.tick(true, false, false, false, &cfg);
         }
         assert!((state.factor() - 1.0).abs() < 0.01);
@@ -601,7 +602,7 @@ mod tests {
     fn scrolling_changes_main_target_and_clamps() {
         let mut cfg = Config::default();
         cfg.initial_zoom = 4.0;
-        cfg.zoom_per_step = 1.25;
+        cfg.zoom_per_step = 1.5;
         cfg.scroll_steps = 2;
         let mut state = ZoomState::default();
         state.hold_down = true;
@@ -610,7 +611,7 @@ mod tests {
         assert!(state.apply_scroll(1, &cfg));
         assert!(!state.apply_scroll(1, &cfg));
         assert_eq!(state.scroll_steps, 2);
-        assert_eq!(state.ease.to, 6.25);
+        assert_eq!(state.ease.to, 9.0);
     }
 
     #[test]
@@ -618,10 +619,10 @@ mod tests {
         let cfg = Config::default();
         let mut state = ZoomState::default();
         state.tick(true, false, false, true, &cfg);
-        for _ in 0..30 {
+        for _ in 0..210 {
             state.tick(true, false, false, false, &cfg);
         }
-        assert_eq!(state.factor(), 8.0);
+        assert_eq!(state.factor(), 4.0);
         assert!(!state.apply_scroll(1, &cfg));
     }
 }

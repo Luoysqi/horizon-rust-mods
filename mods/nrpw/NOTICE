@@ -1,10 +1,12 @@
-No Resource Pack Warnings (Rust) is a port of No Resource Pack Warnings to Horizon.
+No Resource Pack Warnings (Rust) is a source-based port of No Resource Pack Warnings to Horizon.
 
 Original author: Space Walker
 Original project: https://github.com/SpaceWalkerRS/no-resource-pack-warnings
 Original licence: MIT, reproduced in LICENSE.nrpw
 
-Taken from the original: behaviour only. The Rust native-route mod changes Horizon's pack-list
-entry builders with two RETURN mixins.
+Source revision used: 43c1d17 (2025-03-24).
+The original PackEntryMixin and OptionsMixin redirect PackCompatibility.isCompatible()
+to true. This port applies the same rule at Horizon's pack-list entry builders with
+two RETURN mixins (info and downloaded_info), so every PackInfo is Compat::Compatible.
 
 The original authors did not make this port and do not support it.

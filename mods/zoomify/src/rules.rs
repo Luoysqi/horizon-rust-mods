@@ -75,18 +75,23 @@ impl Transition {
                     1.0 - (-2.0 * t + 2.0).powi(3) * 0.5
                 }
             }
+            // Formulas translated from Zoomify's TransitionType.kt (LGPL-3.0-or-later).
             Self::EaseInExponential => {
                 if t <= 0.0 {
                     0.0
+                } else if t >= 1.0 {
+                    1.0
                 } else {
-                    (2.0_f32).powf(10.0 * t - 10.0)
+                    (2.0_f32).powf(10.0 * t - 1023.0_f32.log2()) - 1.0 / 1023.0
                 }
             }
             Self::EaseOutExponential => {
-                if t >= 1.0 {
+                if t <= 0.0 {
+                    0.0
+                } else if t >= 1.0 {
                     1.0
                 } else {
-                    1.0 - (2.0_f32).powf(-10.0 * t)
+                    1.0 - (2.0_f32).powf(10.0 - 1023.0_f32.log2() - 10.0 * t) + 1.0 / 1023.0
                 }
             }
             Self::EaseInOutExponential => {
@@ -95,9 +100,9 @@ impl Transition {
                 } else if t >= 1.0 {
                     1.0
                 } else if t < 0.5 {
-                    (2.0_f32).powf(20.0 * t - 10.0) * 0.5
+                    (2.0_f32).powf(20.0 * t - 1023.0_f32.log2()) - 1.0 / 1023.0
                 } else {
-                    (2.0 - (2.0_f32).powf(-20.0 * t + 10.0)) * 0.5
+                    1.0 - (2.0_f32).powf(10.0 - 1023.0_f32.log2() - 10.0 * t) + 1.0 / 1023.0
                 }
             }
         }
