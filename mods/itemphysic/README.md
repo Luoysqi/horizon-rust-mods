@@ -17,4 +17,4 @@ Source-based Horizon port of [ItemPhysic](https://github.com/CreativeMD/ItemPhys
 - Vanilla fluid force cannot be cancelled from the public tick hook, so horizontal damping is applied on top of vanilla flow.
 - Burning damage ticks are omitted because item-entity damage cancellation is not exposed; only extinguish/undestroyable/lava protection is applied.
 - The renderer reads the entity's synced pitch/yaw instead of maintaining the original per-frame rotation accumulator.
-- No live Horizon play-test was possible; unit tests and `cargo horizon-mod check` pass.
+- Native-route source bundle: the Horizon launcher compiles it into the selected native instance. Unit tests, `cargo check` and `cargo horizon-mod check` pass; no live Horizon play-test was possible.

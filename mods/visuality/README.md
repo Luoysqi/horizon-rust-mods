@@ -18,4 +18,4 @@ Source-based Horizon port of [Visuality](https://github.com/PinkGoosik/visuality
 - Client mixins cannot redirect vanilla particle spawns; slime blob / hit timing is driven from client tick and uses deterministic sampling instead of replacing vanilla's particle calls one-for-one.
 - Custom hit-particle entries support the `entity/visuality:particle` form; item tag queries for armor entries are unavailable.
 - Water circle color uses the upstream blue tint instead of sampling biome water color; animation duration/pose captured by upstream particles is handled by the game's particle renderer.
-- No live Horizon play-test was possible in the build environment; unit tests and `cargo horizon-mod check` pass.
+- Native-route source bundle: compiled by the Horizon launcher. Unit tests, `cargo check` and `cargo horizon-mod check` pass; no live Horizon play-test was possible.

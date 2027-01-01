@@ -16,4 +16,4 @@ Source-based Horizon port of [Zoomify](https://github.com/isXander/Zoomify) (LGP
 - `cinematicCamera` smoothing and `relativeViewBobbing` are not ported (no public camera-smoothing/view-bobbing hooks).
 - Per-frame `tickDelta` interpolation is evaluated at client-tick granularity because the `zoom` hook has no partial-tick argument.
 - Keybind conflict unbinding and YACL config screen/presets are not ported; settings use Horizon's native mod settings page.
-- No live Horizon play-test was possible; unit tests and `cargo horizon-mod check` pass.
+- Native-route source bundle: the Horizon launcher compiles it into the selected native instance. Unit tests, `cargo check` and `cargo horizon-mod check` pass; no live Horizon play-test was possible.

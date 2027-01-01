@@ -1,13 +1,14 @@
 id = "modernui"
 name = "ModernUI (Rust) - Essentials"
-version = "0.1.0"
-description = "A focused Rust subset of ModernUI for Horizon: frosted blurred screen backgrounds, inactive and minimized window framerate limits, and the smooth 4x zoom key."
+version = "0.1.1"
+description = "A focused client subset of ModernUI for Horizon: screen blur/background, inactive window framerate cap and C-key 4x zoom."
 authors = ["Rust port contributors"]
 api = "0.2"
 side = "client"
 capabilities = ["registries"]
 ported_from = { id = "modernui", version = "3.14.9.5", license = "LGPL-3.0-or-later", url = "https://www.curseforge.com/minecraft/mc-mods/modernui-unofficial-port" }
 
-[wasm]
-sha512 = "dbfe97316fb244e1afd39f310aeb2641c0d6d27786a43d78d8c558835e34e97fba0ffd9658b2f80f4a999c8dae6dae43bd12394629e88281f6d4e8340b56a9b5"
-toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+[native]
+game = "26.4.1"
+horizon = "b7fad5b4222906033b3a3621924169e9256b1eee"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
