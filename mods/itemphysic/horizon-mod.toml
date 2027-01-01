@@ -1,6 +1,6 @@
 id = "itemphysic"
 name = "ItemPhysic (Rust)"
-version = "0.1.1"
+version = "0.1.2"
 description = "ItemPhysic for Horizon: material-based floating and sinking, burn rules, undestroyable items and flat dropped-item rendering."
 authors = ["Rust port contributors"]
 api = "0.2"

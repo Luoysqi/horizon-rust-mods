@@ -1,6 +1,6 @@
 id = "visuality"
 name = "Visuality (Rust)"
-version = "0.1.1"
+version = "0.1.2"
 description = "Visuality particle effects for Horizon: shiny blocks and armor, soul sand, water circles, slime blobs, charged creeper and entity hit particles."
 authors = ["Rust port contributors"]
 api = "0.2"

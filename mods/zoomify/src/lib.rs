@@ -1,7 +1,7 @@
 //! Zoomify (Rust) for Horizon — source-based translation of isXander/Zoomify
 //! (LGPL-3.0-or-later, revision 9254ed2): settings defaults, TransitionType curves,
 //! Transition/Smooth/Timed interpolators, ZoomHelper state machine and input handling.
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
 
 mod rules;
 

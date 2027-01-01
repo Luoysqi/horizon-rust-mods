@@ -1,6 +1,6 @@
 //! Visuality (Rust) for Horizon — source-based translation of PinkGoosik's Visuality.
 //! Original: https://github.com/PinkGoosik/visuality (MIT), revision 157eac6.
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
 
 mod rules;
 

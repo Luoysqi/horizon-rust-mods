@@ -1,6 +1,6 @@
 id = "modernui"
 name = "ModernUI (Rust) - Essentials"
-version = "0.1.1"
+version = "0.1.2"
 description = "A focused client subset of ModernUI for Horizon: screen blur/background, inactive window framerate cap and C-key 4x zoom."
 authors = ["Rust port contributors"]
 api = "0.2"

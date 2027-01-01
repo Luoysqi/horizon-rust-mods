@@ -8,7 +8,7 @@
 //!
 //! The mod is a native mod (not WebAssembly) because it uses `[[native.mixin]]`; the Horizon
 //! launcher compiles the helpers against the pinned 26.4.1 build.
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
 
 use mod_api::{Hooks, Registrar, RegistrationContext};
 

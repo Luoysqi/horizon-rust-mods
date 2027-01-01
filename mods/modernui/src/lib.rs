@@ -2,7 +2,7 @@
 //! Source-based subset of Huziyang520/ModernUI-Unofficial-Port (revision 61a1668, LGPL-3.0-or-later):
 //! screen blur settings from ConfigImpl/BlurHandler, inactive framerate limit from
 //! MixinFramerateLimitTracker, and the C-key 4x zoom from UIManager.applyZoomFrame.
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
 
 mod rules;
 

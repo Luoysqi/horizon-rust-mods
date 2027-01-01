@@ -1,6 +1,6 @@
 //! ItemPhysic (Rust) for Horizon — source-based translation of CreativeMD/ItemPhysic.
 //! Original: https://github.com/CreativeMD/ItemPhysic (LGPL-3.0-or-later), revision 9594350.
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
 
 mod rules;
 

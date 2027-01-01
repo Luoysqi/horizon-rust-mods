@@ -1,6 +1,6 @@
 id = "zoomify"
 name = "Zoomify (Rust)"
-version = "0.1.1"
+version = "0.1.2"
 description = "A configurable zoom mod for Horizon: hold or toggle zoom, scroll zoom, transition curves, relative sensitivity, hand FOV and secondary zoom."
 authors = ["Rust port contributors"]
 api = "0.2"

@@ -1,6 +1,6 @@
 id = "nrpw"
 name = "No Resource Pack Warnings (Rust)"
-version = "0.1.0"
+version = "0.1.1"
 description = "Removes the red outdated-pack borders and the incompatible-pack confirmation dialog from the Resource Packs screen."
 authors = ["Rust port contributors"]
 api = "0.2"
