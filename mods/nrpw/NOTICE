@@ -7,6 +7,6 @@ Original licence: MIT, reproduced in LICENSE.nrpw
 Source revision used: 43c1d17 (2025-03-24).
 The original PackEntryMixin and OptionsMixin redirect PackCompatibility.isCompatible()
 to true. This port applies the same rule at Horizon's pack-list entry builders with
-two RETURN mixins (info and downloaded_info), so every PackInfo is Compat::Compatible.
+RETURN mixins on info and pack_infos, so every PackInfo is Compat::Compatible.
 
 The original authors did not make this port and do not support it.

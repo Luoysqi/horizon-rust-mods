@@ -1,6 +1,6 @@
 id = "nrpw"
 name = "No Resource Pack Warnings (Rust)"
-version = "0.1.1"
+version = "0.1.2"
 description = "Removes the red outdated-pack borders and the incompatible-pack confirmation dialog from the Resource Packs screen."
 authors = ["Rust port contributors"]
 api = "0.2"
@@ -21,8 +21,8 @@ helper = "src/mixins/info_compatible.rs"
 bindings = [{ name = "value", ty = "PackInfo", value = "$value" }]
 
 [[native.mixin]]
-id = "downloaded_info_compatible"
-target = "horizon_client::game::packs::downloaded_info"
+id = "pack_infos_compatible"
+target = "horizon_client::game::packs::pack_infos"
 kind = "RETURN"
-helper = "src/mixins/downloaded_info_compatible.rs"
-bindings = [{ name = "value", ty = "PackInfo", value = "$value" }]
+helper = "src/mixins/pack_infos_compatible.rs"
+bindings = [{ name = "value", ty = "Vec<PackInfo>", value = "$value" }]
